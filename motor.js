@@ -220,8 +220,9 @@ const bekle = ms => new Promise(r => setTimeout(r, ms)), kuyruk = [...need], hem
 async function netles(id) { const o = items.get(id), eski = o.solo; o.data = await load(fetch(window.TAM + id + '.gz', { priority: 'low' })); o.solo = swarm.solo(o.data, o.off); await bekle(400); eski.t.forEach(t => t.dispose()); }
 (async () => {
   await bekle(hemen ? 50 : 1200); if (!hemen) await netles(kuyruk.shift()).catch(() => {});
-  for (const id of later) { add(id, await fetched(id)); await bekle(60); }
-  if (hemen) enter(first.id, false); kuyruk.push(...later);
+  if (hemen) { later.splice(later.indexOf(first.id), 1); later.unshift(first.id); }
+  for (const id of later) { add(id, await fetched(id)); if (hemen && id === first.id && !openId) enter(id, false); await bekle(60); }
+  kuyruk.push(...later);
   while (kuyruk.length) { const i = Math.max(0, kuyruk.findIndex(id => id === openId || id === a.key || id === b.key)); await netles(kuyruk.splice(i, 1)[0]).catch(() => {}); }
 })();
 if (first && !later.includes(first.id)) setTimeout(() => enter(first.id, false), 300);
