@@ -1,217 +1,332 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ali Erdem Gedik · Junior Software Developer</title>
-<meta name="description" content="Ali Erdem Gedik, Junior Software Developer at Black Wool in Istanbul. Six projects, each told through the engineering decisions behind it.">
-<meta name="theme-color" content="#e7ebe1">
-<link rel="preload" as="image" href="./gorseller/hero.png" fetchpriority="high">
-<link rel="stylesheet" href="./style.css">
-<script type="importmap">
-{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
-</script>
-</head>
-<body>
-<div id="layer" aria-hidden="true"><canvas id="gl"></canvas></div>
-
-<div class="opening" id="top">
-  <div class="mast wrap">
-    <a class="mark" href="#top" aria-labelledby="name">
-      <svg width="60" height="54" viewBox="0 0 60 54" fill="currentColor" aria-hidden="true">
-        <g transform="rotate(-23 30 27)">
-          <path fill-rule="evenodd" d="M3 25a27 13 0 1 0 54 0 27 13 0 1 0-54 0M12 25a18 7 0 1 0 36 0 18 7 0 1 0-36 0"/>
-          <path d="M3 31q6 10 27 10t27-10v4c0 7-12 13-27 13S3 42 3 35Z"/>
-          <circle cx="30" cy="14" r="11" stroke="var(--base)" stroke-width="2.6"/>
-        </g>
-      </svg>
-    </a>
-    <div class="tools">
-      <button id="motion" type="button" aria-label="Pause animations" aria-pressed="false" hidden>
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <path class="pause" d="M15 14h3.3v12H15zm6.7 0H25v12h-3.3z"/><path class="play" d="M16 13l11 7-11 7Z"/>
-        </svg>
-      </button>
-      <button id="menu" type="button" aria-label="See projects" aria-controls="links" aria-expanded="false" hidden>
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M2 11h28M2 21h28"/>
-        </svg>
-      </button>
-      <nav id="links" aria-label="See projects" hidden></nav>
-    </div>
-  </div>
-  <header class="hero wrap">
-  <div class="hero-text">
-    <h1 id="name">Ali Erdem Gedik</h1>
-    <p class="title">Junior Software Developer</p>
-    <p class="lede">I build the systems small businesses run on: bookings, orders and payouts.</p>
-    <div class="actions">
-      <a class="btn primary" href="#projects">See projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-      <a class="btn" id="cv" href="./cv/Ali-Erdem-Gedik-CV.pdf" download="Ali-Erdem-Gedik-CV.pdf">Download CV<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-    </div>
-  </div>
-  <div class="stage hero-stage" data-mech="hero" aria-hidden="true" style="--ratio:1.04215"><div class="art"><img alt="" fetchpriority="high" src="./gorseller/hero.png"></div></div>
-</header>
-</div>
-
-<main id="projects">
-
-  <section class="project" aria-labelledby="p1">
-    <header class="p-head wrap">
-      <h2 id="p1">Eventra</h2>
-      <p class="p-line">Booking and finance system for an event venue.</p>
-      <p class="p-role">Black Wool project · Project Lead &amp; Developer</p>
-      <a class="p-case" href="https://github.com/aeg58/eventra-case-study" target="_blank" rel="noopener">Case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    </header>
-    <ol class="elements wrap">
-      <li class="el">
-        <div class="stage" data-mech="hall" aria-hidden="true" style="--ratio:1.94786"><div class="art"><img alt="" loading="lazy" src="./gorseller/hall.png"></div></div>
-        <div class="el-text"><h3>One hall, one slot.</h3><p>Offers can share an evening. A confirmed booking cannot. The hall is locked and checked again inside the same transaction; the second request is turned away.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="money" aria-hidden="true" style="--ratio:1.73126"><div class="art"><img alt="" loading="lazy" src="./gorseller/money.png"></div></div>
-        <div class="el-text"><h3>Money has its own doors.</h3><p>Deposits, payments, corrections and refunds each need their own permission. A contract total cannot drop below what has already been paid.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="roles" aria-hidden="true" style="--ratio:1.61107"><div class="art"><img alt="" loading="lazy" src="./gorseller/roles.png"></div></div>
-        <div class="el-text"><h3>Each role sees its share.</h3><p>Visibility is set per field. A user from another branch does not see the customer's name.</p></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="project" aria-labelledby="p2">
-    <header class="p-head wrap">
-      <h2 id="p2">Fortuna Moda</h2>
-      <p class="p-line">Order and shipping panel for a fashion shop.</p>
-      <p class="p-role">Black Wool project · Project Lead &amp; Developer</p>
-      <a class="p-case" href="https://github.com/aeg58/fortuna-moda-case-study" target="_blank" rel="noopener">Case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    </header>
-    <ol class="elements wrap">
-      <li class="el">
-        <div class="stage" data-mech="reader" aria-hidden="true" style="--ratio:1.94071"><div class="art"><img alt="" loading="lazy" src="./gorseller/reader.png"></div></div>
-        <div class="el-text"><h3>AI reads, code decides.</h3><p>Pasted chats and screenshots become orders that start as "needs review". A reader extracts the fields; code checks them.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="check" aria-hidden="true" style="--ratio:1.66043"><div class="art"><img alt="" loading="lazy" src="./gorseller/check.png"></div></div>
-        <div class="el-text"><h3>Certain, or check.</h3><p>Every field is marked certain or to-check. A city and district are accepted only when they match exactly one entry in the courier's list.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="approve" aria-hidden="true" style="--ratio:1.91224"><div class="art"><img alt="" loading="lazy" src="./gorseller/approve.png"></div></div>
-        <div class="el-text"><h3>Nothing ships until someone says yes.</h3><p>The courier order is created only after a person approves. The label is requested in the background and retried until it arrives or the job gives up.</p></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="project" aria-labelledby="p3">
-    <header class="p-head wrap">
-      <h2 id="p3">Baobab</h2>
-      <p class="p-line">Website and content panel for a publishing house.</p>
-      <p class="p-role">Black Wool project · Developer</p>
-      <a class="p-case" href="https://github.com/aeg58/baobab-case-study" target="_blank" rel="noopener">Case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    </header>
-    <ol class="elements wrap">
-      <li class="el">
-        <div class="stage" data-mech="redirect" aria-hidden="true" style="--ratio:1.68504"><div class="art"><img alt="" loading="lazy" src="./gorseller/redirect.png"></div></div>
-        <div class="el-text"><h3>Old links still open.</h3><p>When a book, an author or an article gets a new address, the old one is kept and permanently redirects to the new page, even after several renames.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="editor" aria-hidden="true" style="--ratio:1.66538"><div class="art"><img alt="" loading="lazy" src="./gorseller/editor.png"></div></div>
-        <div class="el-text"><h3>Content without code.</h3><p>Editors manage books, authors, articles and events from a panel. When a title changes, the panel asks before the address changes.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="metadata" aria-hidden="true" style="--ratio:1.49439"><div class="art"><img alt="" loading="lazy" src="./gorseller/metadata.png"></div></div>
-        <div class="el-text"><h3>Readable by search engines.</h3><p>Pages carry structured data, and the site publishes a sitemap and an llms.txt file.</p></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="project" aria-labelledby="p4">
-    <header class="p-head wrap">
-      <h2 id="p4">Fermente Paneli</h2>
-      <p class="p-line">Sales and payout-audit dashboard for a marketplace seller.</p>
-      <p class="p-role">Black Wool project · Project Lead &amp; Developer</p>
-      <a class="p-case" href="https://github.com/aeg58/fermente-panel-case-study" target="_blank" rel="noopener">Case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    </header>
-    <ol class="elements wrap">
-      <li class="el">
-        <div class="stage" data-mech="readonly" aria-hidden="true" style="--ratio:2.06675"><div class="art"><img alt="" loading="lazy" src="./gorseller/readonly.png"></div></div>
-        <div class="el-text"><h3>Read-only by design.</h3><p>One marketplace is read every 15 minutes with read-only requests. The other arrives as nightly Excel files.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="deduction" aria-hidden="true" style="--ratio:2.03188"><div class="art"><img alt="" loading="lazy" src="./gorseller/deduction.png"></div></div>
-        <div class="el-text"><h3>Every deduction has a rule.</h3><p>Each amount the marketplace deducts is compared with what its own rule expects. Differences are flagged for a person.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="reply" aria-hidden="true" style="--ratio:2.24078"><div class="art"><img alt="" loading="lazy" src="./gorseller/reply.png"></div></div>
-        <div class="el-text"><h3>Nothing moved.</h3><p>The panel never changes prices, listings or stock. Its one write is a reply to a customer question, sent after a preview and a second click.</p></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="project" aria-labelledby="p5">
-    <header class="p-head wrap">
-      <h2 id="p5">Black Tool</h2>
-      <p class="p-line">Toolkit that lets an AI assistant work with client ad accounts.</p>
-      <p class="p-role">Black Wool project · Project Lead &amp; Developer</p>
-      <a class="p-case" href="https://github.com/aeg58/black-tool-case-study" target="_blank" rel="noopener">Case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    </header>
-    <ol class="elements wrap">
-      <li class="el">
-        <div class="stage" data-mech="brand" aria-hidden="true" style="--ratio:1.67055"><div class="art"><img alt="" loading="lazy" src="./gorseller/brand.png"></div></div>
-        <div class="el-text"><h3>One brand per call.</h3><p>Every tool call is bound to exactly one brand. A call without a brand is refused.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="keys" aria-hidden="true" style="--ratio:1.93357"><div class="art"><img alt="" loading="lazy" src="./gorseller/keys.png"></div></div>
-        <div class="el-text"><h3>Separate keys to read and write.</h3><p>Reading and writing use different keys. Without a write connection, a write fails instead of falling back to read.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="readback" aria-hidden="true" style="--ratio:1.91729"><div class="art"><img alt="" loading="lazy" src="./gorseller/readback.png"></div></div>
-        <div class="el-text"><h3>Read back, field by field.</h3><p>A campaign created from a template is read back from the ad account and checked field by field.</p></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="project" aria-labelledby="p6">
-    <header class="p-head wrap">
-      <h2 id="p6">2ndBrain</h2>
-      <p class="p-line">Notes and work sessions, compiled into pages I can search.</p>
-      <p class="p-role">Personal project · Designer &amp; Developer</p>
-      <a class="p-case" href="https://github.com/aeg58/second-brain-case-study" target="_blank" rel="noopener">Case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    </header>
-    <ol class="elements wrap">
-      <li class="el">
-        <div class="stage" data-mech="search" aria-hidden="true" style="--ratio:2.02422"><div class="art"><img alt="" loading="lazy" src="./gorseller/search.png"></div></div>
-        <div class="el-text"><h3>Two kinds of search.</h3><p>Full-text and meaning-based search run together, and each result is graded strong, medium or weak.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="compile" aria-hidden="true" style="--ratio:2.14268"><div class="art"><img alt="" loading="lazy" src="./gorseller/compile.png"></div></div>
-        <div class="el-text"><h3>Night compile stays in bounds.</h3><p>Notes are compiled overnight. Any change outside the allowed paths is reverted.</p></div>
-      </li>
-      <li class="el">
-        <div class="stage" data-mech="tests" aria-hidden="true" style="--ratio:1.73355"><div class="art"><img alt="" loading="lazy" src="./gorseller/tests.png"></div></div>
-        <div class="el-text"><h3>Tested.</h3><p>The Python code has 643 tests, counted on 16 December 2026.</p></div>
-      </li>
-    </ol>
-  </section>
-</main>
-
-<footer class="wrap">
-  <div class="foot">
-    <p class="foot-name">Ali Erdem Gedik</p>
-    <nav class="foot-links" aria-label="Elsewhere">
-      <a href="https://github.com/aeg58" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/alierdemgedik" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="./cv/Ali-Erdem-Gedik-CV.pdf" download="Ali-Erdem-Gedik-CV.pdf">CV (PDF)</a>
-    </nav>
-  </div>
-  <a class="up" href="#top" aria-labelledby="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
-</footer>
-<script src="./ui.js"></script>
+<html lang="en" class="duz" data-hak="zaman" data-tanit="b"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Erdem Gedik, software developer</title>
+<meta name="description" content="Software developer in Istanbul. Six products for real businesses, each explained through the decisions behind it, and everything else I have built.">
+<link rel="canonical" href="https://thegedik.com/"><meta name="theme-color" content="#C9BEF5">
+<meta property="og:type" content="website"><meta property="og:url" content="https://thegedik.com/"><meta property="og:title" content="Ali Erdem Gedik, software developer">
+<meta property="og:description" content="Software developer in Istanbul. Six products for real businesses, each explained through the decisions behind it, and everything else I have built."><meta property="og:image" content="https://thegedik.com/gorseller/paylasim.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Ali Erdem Gedik built from small coloured beads, next to six bead models: a wedding pavilion, a clothes rail with a parcel, a tree growing from a book, a pickle jar on a scale, a control desk and a brain.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="./gorseller/simge-64.png"><link rel="apple-touch-icon" href="./gorseller/simge-180.png">
+<link rel="preload" href="./yazi/figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./stil.css"><link rel="stylesheet" href="./hakkimda.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <script>
-  const app = document.createElement('script');
-  app.type = 'module'; app.src = './main.js';
-  document.body.appendChild(app);
+// 3B için gerekenler varsa düz sayfa kapanır; betik hiç çalışmazsa düz sayfa kalır
+(()=>{const r=document.documentElement;if(!('DecompressionStream' in window)||!HTMLScriptElement.supports?.('importmap'))return;r.classList.remove('duz');
+const geri=()=>{if(!r.classList.contains('live'))r.classList.add('duz')};addEventListener('error',geri);addEventListener('unhandledrejection',geri);window.GERI=geri;
+window.SECIM={parca:'cok',sekil:'boncuk',zemin:'canli',ad:'parca'};window.HALKA=["hall", "parcel", "book", "jar", "desk", "memory"];window.KOYU=["hall","jar","memory"];window.ZEMIN=["#C9BEF5",0,"#F3C24B"];
+window.RENK={"ton":{"hall":"#F9B4A0","parcel":"#F4B0C0","book":"#A6DDC4","jar":"#B5DB9A","desk":"#D9E27A","memory":"#AEA6F4"},"halka":"#C9BEF5","murekkep":"#1a1c22","acik":"#fff8ea","arsiv":"#F3C24B","ad":["#C5302F","#E8562F","#F08A24","#2E7D63","#23479B","#8E2A6B"],"hall":"#CB3D1B","parcel":"#F4B0C0","book":"#8FD3B6","jar":"#2E7D63","desk":"#C9D85A","memory":"#4655C4","graph":"#F08A5A","chart":"#7BC4A4","chip":"#D3D9E8","battery":"#F2D15C","globe":"#F2A0A8"};window.ADLAR={"hall":"Eventra","parcel":"Fortuna Moda","book":"Baobab","jar":"Fermente Paneli","desk":"Black Tool","memory":"2ndBrain","graph":"Shortest paths","chart":"Clustering, seven ways","chip":"Pi on four cores","battery":"Battery temperature","globe":"A semester in Poland"};
+const ag=navigator.connection;window.HAFIF=matchMedia('(max-width: 800px)').matches||!!ag?.saveData||/2g|3g/.test(ag?.effectiveType);window.YOL=HAFIF?'./veri/telefon/':'./veri/masaustu/';window.VERI=Object.fromEntries(HALKA.map(i=>[i,fetch(YOL+i+'.gz')]));})();
 </script>
-</body>
-</html>
+<link rel="modulepreload" href="./vendor/three/build/three.module.js"><link rel="modulepreload" href="./vendor/three/build/three.core.js"><link rel="modulepreload" href="./suru.js"><link rel="modulepreload" href="./kaynak.js">
+<noscript><style>dialog.proje{display:block!important;position:static!important;height:auto!important}[data-close],[data-next],[data-open],[data-go],.dots{display:none!important}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ali Erdem Gedik", "url": "https://thegedik.com/", "jobTitle": "Software developer", "sameAs": ["https://github.com/aeg58", "https://www.linkedin.com/in/alierdemgedik"]}</script>
+</head><body>
+<a class="skip" href="#more">Skip to all work</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="bar"><nav aria-label="Page"><button data-go="0">Projects</button><a href="#more">All work</a><a href="#about">About</a><a href="./cv/Ali-Erdem-Gedik-CV.pdf">CV</a><button data-dur>Pause</button></nav></header>
+<main>
+<section class="tour" aria-label="Featured projects" style="--n:6"><div class="stage">
+<div class="hero"><h1 class="sr" data-key="halka" data-word="Ali Erdem|Gedik">Ali Erdem<br> Gedik</h1>
+<div class="tanit t-b"><p class="title">Software developer in Istanbul</p><p class="lede">I take business software from the first client conversation to a running server, and stay responsible for it afterwards.</p></div><p class="acts"><button class="btn" data-go="0">See projects</button><a class="btn ghost" href="./cv/Ali-Erdem-Gedik-CV.pdf" download>Download CV</a></p></div>
+<article class="cap" data-id="hall" aria-labelledby="c-hall"><h2 id="c-hall" class="sr" data-key="hall" data-word="Eventra">Eventra</h2>
+<div class="left"><p class="line">Booking and finance system for an event venue.</p><p class="acts"><button class="btn" data-open="hall">See how it works</button></p></div><div class="right"><p><strong>In production since September 2026</strong></p><p>Project lead and developer at Black Wool</p><p>Next.js, TypeScript, Prisma, MySQL, Docker</p></div></article><article class="cap" data-id="parcel" aria-labelledby="c-parcel"><h2 id="c-parcel" class="sr" data-key="parcel" data-word="Fortuna Moda">Fortuna Moda</h2>
+<div class="left"><p class="line">Order and shipping panel for a fashion shop.</p><p class="acts"><button class="btn" data-open="parcel">See how it works</button></p></div><div class="right"><p><strong>Live since October 2026</strong></p><p>Project lead and developer at Black Wool</p><p>Next.js, TypeScript, PostgreSQL, Docker</p></div></article><article class="cap" data-id="book" aria-labelledby="c-book"><h2 id="c-book" class="sr" data-key="book" data-word="Baobab">Baobab</h2>
+<div class="left"><p class="line">Website and content panel for a publishing house.</p><p class="acts"><button class="btn" data-open="book">See how it works</button><a href="https://baobabyayinlari.com" target="_blank" rel="noopener">Visit the site</a></p></div><div class="right"><p><strong>Live since October 2026</strong></p><p>Developer at Black Wool</p><p>Next.js, TypeScript, Prisma, SQLite, Docker</p></div></article><article class="cap" data-id="jar" aria-labelledby="c-jar"><h2 id="c-jar" class="sr" data-key="jar" data-word="Fermente Paneli">Fermente Paneli</h2>
+<div class="left"><p class="line">Sales and payout-audit dashboard for a marketplace seller.</p><p class="acts"><button class="btn" data-open="jar">See how it works</button></p></div><div class="right"><p><strong>In use at a food brand</strong></p><p>Project lead and developer at Black Wool</p><p>Next.js, TypeScript, Prisma, SQLite, Docker</p></div></article><article class="cap" data-id="desk" aria-labelledby="c-desk"><h2 id="c-desk" class="sr" data-key="desk" data-word="Black Tool">Black Tool</h2>
+<div class="left"><p class="line">Toolkit that lets an AI assistant work with client ad accounts.</p><p class="acts"><button class="btn" data-open="desk">See how it works</button></p></div><div class="right"><p><strong>Internal tool, runs locally</strong></p><p>Project lead and developer at Black Wool</p><p>TypeScript, Node.js, MCP, SQLite</p></div></article><article class="cap" data-id="memory" aria-labelledby="c-memory"><h2 id="c-memory" class="sr" data-key="memory" data-word="2ndBrain">2ndBrain</h2>
+<div class="left"><p class="line">Notes and work sessions, compiled into pages I can search.</p><p class="acts"><button class="btn" data-open="memory">See how it works</button></p></div><div class="right"><p><strong>In daily use</strong></p><p>Personal project, designer and developer</p><p>Python, SQLite, Node.js</p></div></article><span class="tag" aria-hidden="true"></span></div></section>
+<section class="arsiv" id="more" data-zemin="#C9BEF5">
+<div class="ar-ic">
+  <h2>All work</h2>
+  <p class="ar-not">I would start with the first six. Everything else follows, newest first.</p>
+  <fieldset class="ar-suz"><legend class="sr">Show projects from</legend><label><input type="radio" name="ar-tur" value="" checked><span>All<b data-adet></b></span></label><label><input type="radio" name="ar-tur" value="client"><span>Client work<b data-adet></b></span></label><label><input type="radio" name="ar-tur" value="university"><span>University<b data-adet></b></span></label><label><input type="radio" name="ar-tur" value="erasmus"><span>Erasmus<b data-adet></b></span></label><label><input type="radio" name="ar-tur" value="personal"><span>Personal<b data-adet></b></span></label></fieldset>
+  <p class="sr" role="status"></p>
+  <!-- Yeni iş: tek <li> ekle. data-tur: client, university, erasmus, personal. data-shape: sağdaki nesne. Adetler kendiliğinden sayılır. -->
+  <ul class="ar-liste" role="list">
+    <li class="ar-is ar-one" id="w-hall" data-tur="client" data-shape="hall">
+      <h3>Eventra</h3><p class="ar-ne">Booking and finance system for an event venue.</p><p class="ar-son">A confirmed booking holds the hall. A second request is turned away.</p>
+      <div class="ar-kun"><span>TypeScript</span><span>2026</span><button class="ar-git" data-open="hall">How it works<span class="sr">, Eventra</span></button></div>
+    </li>
+    <li class="ar-is ar-one" id="w-parcel" data-tur="client" data-shape="parcel">
+      <h3>Fortuna Moda</h3><p class="ar-ne">Order and shipping panel for a fashion shop.</p><p class="ar-son">Pasted chats become orders, and nothing ships until a person approves.</p>
+      <div class="ar-kun"><span>TypeScript</span><span>2026</span><button class="ar-git" data-open="parcel">How it works<span class="sr">, Fortuna Moda</span></button></div>
+    </li>
+    <li class="ar-is ar-one" id="w-book" data-tur="client" data-shape="book">
+      <h3>Baobab</h3><p class="ar-ne">Website and content panel for a publishing house.</p><p class="ar-son">Old links still open, even after several renames.</p>
+      <div class="ar-kun"><span>TypeScript</span><span>2026</span><button class="ar-git" data-open="book">How it works<span class="sr">, Baobab</span></button></div>
+    </li>
+    <li class="ar-is ar-one" id="w-jar" data-tur="client" data-shape="jar">
+      <h3>Fermente Paneli</h3><p class="ar-ne">Sales and payout-audit dashboard for a marketplace seller.</p><p class="ar-son">Every deduction is compared with what its own rule expects.</p>
+      <div class="ar-kun"><span>TypeScript</span><span>2026</span><button class="ar-git" data-open="jar">How it works<span class="sr">, Fermente Paneli</span></button></div>
+    </li>
+    <li class="ar-is ar-one" id="w-desk" data-tur="client" data-shape="desk">
+      <h3>Black Tool</h3><p class="ar-ne">Toolkit that lets an AI assistant work with client ad accounts.</p><p class="ar-son">Every call belongs to one brand. A call without a brand is refused.</p>
+      <div class="ar-kun"><span>TypeScript</span><span>2026</span><button class="ar-git" data-open="desk">How it works<span class="sr">, Black Tool</span></button></div>
+    </li>
+    <li class="ar-is ar-one" id="w-memory" data-tur="personal" data-shape="memory">
+      <h3>2ndBrain</h3><p class="ar-ne">My notes and work sessions, compiled into pages I can search.</p><p class="ar-son">643 tests in the Python code, counted in December 2026.</p>
+      <div class="ar-kun"><span>Python</span><span>2026</span><button class="ar-git" data-open="memory">How it works<span class="sr">, 2ndBrain</span></button></div>
+    </li>
+    <li class="ar-is" id="w-site" data-tur="personal" data-shape="globe">
+      <h3>thegedik.com</h3><p class="ar-ne">This portfolio, with 3D scenes drawn in the browser.</p><p class="ar-son">Online since December 2026.</p>
+      <div class="ar-kun"><span>JavaScript</span><span>2026</span><a class="ar-git" href="https://thegedik.com" target="_blank" rel="noopener">Open the site<span class="sr">, thegedik.com (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-pil" data-tur="personal" data-shape="battery">
+      <h3>Battery Temperature</h3><p class="ar-ne">A macOS menu bar app that shows how warm the MacBook battery is.</p><p class="ar-son">A 140 KB app. About 14 MB of memory and 0% CPU at idle.</p>
+      <div class="ar-kun"><span>Swift</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/batarya-sicakligi" target="_blank" rel="noopener">GitHub<span class="sr">, Battery Temperature (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-magaza" data-tur="university" data-shape="parcel">
+      <h3>Online Shopping System</h3><p class="ar-ne">A store with three user roles on SQL Server, built by a team of three.</p><p class="ar-son">18 tables. I built the web interface, the login and the class diagrams.</p>
+      <div class="ar-kun"><span>Java, T-SQL</span><span>2026</span></div>
+    </li>
+    <li class="ar-is" id="w-aday" data-tur="university" data-shape="chart">
+      <h3>Lead scoring model</h3><p class="ar-ne">Which leads of an online education company will buy?</p><p class="ar-son">Calling about 48% of the leads reaches about 84% of the buyers.</p>
+      <div class="ar-kun"><span>Python</span><span>2026</span></div>
+    </li>
+    <li class="ar-is" id="w-onbellek" data-tur="personal" data-shape="battery">
+      <h3>Cache Strip</h3><p class="ar-ne">A plugin that shows whether Claude Code’s prompt cache is still warm.</p><p class="ar-son">You know before you send the next message.</p>
+      <div class="ar-kun"><span>TypeScript, Python</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/onbellek-seridi" target="_blank" rel="noopener">GitHub<span class="sr">, Cache Strip (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-rota" data-tur="erasmus" data-shape="graph">
+      <h3>Vehicle routing</h3><p class="ar-ne">Four ways to solve one routing problem, checked by a separate validator.</p><p class="ar-son">Matched the proven optimum on a 9-client case. The naive route was 58% longer.</p>
+      <div class="ar-kun"><span>C</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/algorithm-task-3" target="_blank" rel="noopener">GitHub<span class="sr">, Vehicle routing (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-kume" data-tur="erasmus" data-shape="chart">
+      <h3>Clustering, seven ways</h3><p class="ar-ne">Seven methods on the Titanic data, scored with the same six metrics.</p><p class="ar-son">The best-looking score picked the least informative model.</p>
+      <div class="ar-kun"><span>Python</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/clustering-algorithms-comparison" target="_blank" rel="noopener">GitHub<span class="sr">, Clustering, seven ways (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-kiralama" data-tur="erasmus" data-shape="globe">
+      <h3>Tourism equipment rental</h3><p class="ar-ne">Requirements and UML design for a rental company. No code, on purpose.</p><p class="ar-son">16 functional requirements and 9 business rules, cross-checked.</p>
+      <div class="ar-kun"><span>UML</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/tourism-equipment-rental-uml" target="_blank" rel="noopener">GitHub<span class="sr">, Tourism equipment rental (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-pi" data-tur="university" data-shape="chip">
+      <h3>Pi on four cores</h3><p class="ar-ne">One calculation, written serially and with POSIX threads, then timed.</p><p class="ar-son">3.67 times faster with 4 threads, and no faster with 8.</p>
+      <div class="ar-kun"><span>C</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/posix-pi-benchmark" target="_blank" rel="noopener">GitHub<span class="sr">, Pi on four cores (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-rapor" data-tur="erasmus" data-shape="chart">
+      <h3>Statistics report</h3><p class="ar-ne">Three Python scripts build every table and figure. Written by a team of three.</p><p class="ar-son">No number in the report is copied by hand.</p>
+      <div class="ar-kun"><span>Python, LaTeX</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/statistical-analysis-report" target="_blank" rel="noopener">GitHub<span class="sr">, Statistics report (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-kopya" data-tur="university" data-shape="chip">
+      <h3>Recursive file copy</h3><p class="ar-ne">A copier for whole folders, written on raw Linux system calls.</p><p class="ar-son">Press Ctrl+C and the half-written file is deleted.</p>
+      <div class="ar-kun"><span>C</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/recursive-file-copy" target="_blank" rel="noopener">GitHub<span class="sr">, Recursive file copy (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-yol" data-tur="erasmus" data-shape="graph">
+      <h3>Shortest paths</h3><p class="ar-ne">BFS, Dijkstra and A* on one graph of 1,000 points, with my own heap.</p><p class="ar-son">A* returned exactly the same path and cost as Dijkstra.</p>
+      <div class="ar-kun"><span>C</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/shortest-path-algorithms" target="_blank" rel="noopener">GitHub<span class="sr">, Shortest paths (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-akis" data-tur="university" data-shape="graph">
+      <h3>Max flow and min-cost flow</h3><p class="ar-ne">Two flow algorithms, applied to a truck routing question.</p><p class="ar-son">Both are written from scratch.</p>
+      <div class="ar-kun"><span>C++</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/max-flow-min-cost" target="_blank" rel="noopener">GitHub<span class="sr">, Max flow and min-cost flow (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-yilan" data-tur="university" data-shape="desk">
+      <h3>Snake</h3><p class="ar-ne">A browser game whose rules are kept apart from the drawing code.</p><p class="ar-son">7 behaviours tested on every push.</p>
+      <div class="ar-kun"><span>JavaScript</span><span>2026</span><a class="ar-git" href="https://github.com/aeg58/snake-game-js" target="_blank" rel="noopener">GitHub<span class="sr">, Snake (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-butce" data-tur="university" data-shape="jar">
+      <h3>Budget Planner</h3><p class="ar-ne">A desktop app for assets, debts, income and expenses.</p><p class="ar-son">Each user’s password gets its own salt and 120,000 rounds of hashing.</p>
+      <div class="ar-kun"><span>Java</span><span>2025</span><a class="ar-git" href="https://github.com/aeg58/budget-planner" target="_blank" rel="noopener">GitHub<span class="sr">, Budget Planner (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-salon" data-tur="university" data-shape="hall">
+      <h3>Conference Hall Reservation</h3><p class="ar-ne">A desktop app for booking conference halls, with sign-in.</p><p class="ar-son">It checks for overlapping bookings.</p>
+      <div class="ar-kun"><span>Java</span><span>2025</span><a class="ar-git" href="https://github.com/aeg58/conference-hall-reservation" target="_blank" rel="noopener">GitHub<span class="sr">, Conference Hall Reservation (opens in a new tab)</span></a></div>
+    </li>
+    <li class="ar-is" id="w-kitaplik" data-tur="university" data-shape="book">
+      <h3>Library Management System</h3><p class="ar-ne">A console app for books, members and loans.</p><p class="ar-son">Built on arrays that I grow by hand, without collection classes.</p>
+      <div class="ar-kun"><span>Java</span><span>2025</span><a class="ar-git" href="https://github.com/aeg58/library-management-system" target="_blank" rel="noopener">GitHub<span class="sr">, Library Management System (opens in a new tab)</span></a></div>
+    </li>
+  </ul>
+</div>
+<script>
+// Süzme CSS ile yapılır (:has), burası yalnız adetleri sayar ve duyurur.
+(() => {
+  const bolum = document.getElementById('more'), liste = bolum.querySelector('.ar-liste'), durum = bolum.querySelector('[role=status]');
+  const say = tur => liste.querySelectorAll(tur ? `[data-tur="${tur}"]` : 'li').length, girdiler = [...bolum.querySelectorAll('.ar-suz input')];
+  for (const g of girdiler) g.parentNode.querySelector('[data-adet]').textContent = ' ' + say(g.value);
+  bolum.querySelector('.ar-suz').addEventListener('change', e => {
+    durum.textContent = `${e.target.nextElementSibling.firstChild.textContent}: ${say(e.target.value)} projects shown`;
+    if (liste.getBoundingClientRect().top < 0) liste.scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
+  // Hakkımda bölümünden gizli bir satıra gidiliyorsa önce tam listeye dönülür.
+  document.addEventListener('click', e => { if (e.target.closest?.('a[href^="#w-"]')) girdiler[0].checked = true; });
+})();
+</script>
+</section>
+
+<section class="hak" id="about" data-zemin="#9FDB84">
+<div class="hk-ic">
+
+  <header class="hk-tanit">
+    <h2 data-shape="memory">I have been interested in automation since I was a teenager.</h2>
+    <p>I kept building small pipelines and tools as I learned new technologies. Today I am a third-year software engineering student in Istanbul and a part-time junior software engineer at Black Wool.</p>
+    <p>Beyond features, I own the parts that are easy to skip: turning meetings into tasks with acceptance criteria, reviewing and testing what gets built, and the release pipeline.</p>
+  </header>
+
+  <!-- Kayıtlar tek kez yazılır; zaman, pano ve akis düzenleri yalnız CSS'tir (hakkimda.css).
+       data-serit: bu satırdan geçen şeritler (1 üniversite, 2 Black Wool, 3 Leadman, 4 topluluk ya da Białystok).
+       data-bas / data-son: bu satırda başlayan / biten şerit. data-im: akıştaki küçük işaret. -->
+  <div class="hk-zaman">
+
+    <div class="hk-yil">
+      <h3 data-serit="1" data-bas="1">Now</h3>
+      <ol role="list">
+        <li class="hk-kayit hk-bw" data-shape="desk" data-im="BW" data-serit="1 2" data-bas="2">
+          <h4>Junior Software Engineer, Black Wool</h4>
+          <p class="hk-gun">Since <time datetime="2026-01">January 2026</time>, part-time and remote</p>
+          <p>I build and review features for Next.js and TypeScript products that real businesses use.</p>
+          <ul class="hk-madde">
+            <li>I turn requirement meetings into scoped tasks with written acceptance criteria, then check each delivery against them.</li>
+            <li>I build Docker images in GitHub Actions and run them behind Caddy and nginx on Linux servers we manage ourselves. Staging and production are separate.</li>
+            <li>I also run advertising and marketplace operations for three client accounts, and build the reporting panels behind them.</li>
+          </ul>
+          <div class="hk-bag"><button data-open="hall">Eventra</button><button data-open="parcel">Fortuna Moda</button><button data-open="book">Baobab</button><button data-open="jar">Fermente Paneli</button><button data-open="desk">Black Tool</button></div>
+        </li>
+        <li class="hk-kayit hk-lm" data-shape="graph" data-im="L" data-serit="1 2 3" data-bas="3">
+          <h4>Junior Software Developer, Leadman</h4>
+          <p class="hk-gun">Since <time datetime="2026-05">May 2026</time>, part-time</p>
+        </li>
+        <li class="hk-kayit hk-hsd" data-shape="chip" data-im="HSD" data-serit="1 2 3 4" data-bas="4">
+          <h4>Technical Team Member, Huawei Student Developers</h4>
+          <p class="hk-gun">Since <time datetime="2026-09">September 2026</time></p>
+          <p>The chapter at my university runs technical events and trainings for students.</p>
+          <div class="hk-bag"><a href="https://www.linkedin.com/company/hsd-fatih-sultan-mehmet-vakif-university" target="_blank" rel="noopener">The chapter on LinkedIn</a></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="hk-yil">
+      <h3 data-serit="1 2 3 4">2026</h3>
+      <ol role="list">
+        <li class="hk-kayit hk-yazi hk-y3" data-shape="hall" data-im="AWS" data-serit="1 2 3 4">
+          <h4><a href="https://builder.aws.com/content/3MY3dnAYPUYpwFde4CmEhqhMqtb/lock-the-hall-not-the-booking-how-i-stop-double-bookings-in-mysql" target="_blank" rel="noopener">Lock the hall, not the booking: how I stop double bookings in MySQL</a></h4>
+          <p class="hk-gun"><time datetime="2026-11-24">24 November 2026</time>, article on AWS Builder Center</p>
+          <blockquote>There is one known limit, and I prefer to write it down.</blockquote>
+          <p>A real race condition, which row to lock, and why the isolation level matters.</p>
+        </li>
+        <li class="hk-kayit hk-yazi hk-y2" data-shape="parcel" data-im="AWS" data-serit="1 2 3 4">
+          <h4><a href="https://builder.aws.com/content/3MBDmu4Zg0CYjOBsc96eehNMKaJ/build-once-ship-the-same-image-the-small-github-actions-pipeline-i-use-as-a-student-developer" target="_blank" rel="noopener">Build once, ship the same image: the small GitHub Actions pipeline I use as a student developer</a></h4>
+          <p class="hk-gun"><time datetime="2026-11-16">16 November 2026</time>, article on AWS Builder Center</p>
+          <blockquote>The image I test must be the exact image I ship.</blockquote>
+          <p>How the image tested on staging becomes the one that reaches production.</p>
+        </li>
+        <li class="hk-kayit hk-yazi hk-y1" data-shape="chart" data-im="AWS" data-serit="1 2 3 4">
+          <h4><a href="https://builder.aws.com/content/3M0FSBD3NDu5LJnchpHMxqIQe8N/trust-but-recompute-how-i-check-ai-assisted-code-before-it-reaches-users" target="_blank" rel="noopener">Trust, but recompute: how I check AI-assisted code before it reaches users</a></h4>
+          <p class="hk-gun"><time datetime="2026-11-12">12 November 2026</time>, article on AWS Builder Center</p>
+          <blockquote>A passing build is a claim, not proof.</blockquote>
+          <p>Independent checks for AI-assisted code, with four examples from real work.</p>
+        </li>
+        <li class="hk-kayit hk-ekim" data-shape="book" data-im="BW" data-serit="1 2 3 4" data-yer="2">
+          <h4>Fortuna Moda and Baobab went live</h4>
+          <p class="hk-gun"><time datetime="2026-10">October 2026</time>, at Black Wool</p>
+          <p>An order and shipping panel for a fashion shop, and a website with a content panel for a publishing house.</p>
+          <div class="hk-bag"><button data-open="parcel">See Fortuna Moda</button><button data-open="book">See Baobab</button><a href="https://baobabyayinlari.com" target="_blank" rel="noopener">Visit baobabyayinlari.com</a></div>
+        </li>
+        <li class="hk-kayit hk-eylul" data-shape="hall" data-im="BW" data-serit="1 2 3 4" data-son="4" data-yer="2">
+          <h4>Eventra went into production</h4>
+          <p class="hk-gun"><time datetime="2026-09">September 2026</time>, at Black Wool</p>
+          <p>The booking and finance system of an event venue. I am its project lead and developer.</p>
+          <div class="hk-bag"><button data-open="hall">See Eventra</button></div>
+        </li>
+        <li class="hk-kayit hk-sert" data-shape="chip" data-im="HR" data-serit="1 2 3">
+          <h4>Certificates</h4>
+          <p class="hk-gun"><time datetime="2026-08">August</time> to <time datetime="2026-12">December 2026</time></p>
+          <p>Each link opens the issuer’s own verification page.</p>
+          <dl class="hk-belge">
+            <div><dt>SQL <span>HackerRank</span></dt><dd><a href="https://www.hackerrank.com/certificates/91a62c957726" target="_blank" rel="noopener"><span class="sr">SQL, </span>Advanced</a><a href="https://www.hackerrank.com/certificates/6b5095756085" target="_blank" rel="noopener"><span class="sr">SQL, </span>Intermediate</a><a href="https://www.hackerrank.com/certificates/DA277BC1D6B1" target="_blank" rel="noopener"><span class="sr">SQL, </span>Basic</a></dd></div>
+            <div><dt>Problem Solving <span>HackerRank</span></dt><dd><a href="https://www.hackerrank.com/certificates/41b9bc04dbe3" target="_blank" rel="noopener"><span class="sr">Problem Solving, </span>Intermediate</a><a href="https://www.hackerrank.com/certificates/513e0df0ad68" target="_blank" rel="noopener"><span class="sr">Problem Solving, </span>Basic</a></dd></div>
+            <div><dt>Role certificates <span>HackerRank</span></dt><dd><a href="https://www.hackerrank.com/certificates/6971d09ac7a7" target="_blank" rel="noopener">Software Engineer</a><a href="https://www.hackerrank.com/certificates/c62b37e63cdb" target="_blank" rel="noopener">Software Engineer Intern</a></dd></div>
+            <div><dt>Completed courses <span>Anthropic</span></dt><dd><a href="https://academy.claude.com/verify/484b67cbc42ad00955df422dd26dade3" target="_blank" rel="noopener">Introduction to Model Context Protocol</a><a href="https://academy.claude.com/verify/9b2bf4ceadd1203486c131581a91e645" target="_blank" rel="noopener">Claude Code in Action</a><a href="https://academy.claude.com/verify/98fc264431654c17a4523714683a47e9" target="_blank" rel="noopener">Claude Code 101</a></dd></div>
+            <div><dt>Badge <span>IBM SkillsBuild</span></dt><dd><a href="https://www.credly.com/go/eB03uh2s" target="_blank" rel="noopener">AI Literacy</a></dd></div>
+          </dl>
+        </li>
+        <li class="hk-kayit hk-pl" data-shape="globe" data-im="PB" data-serit="1 2 3 4" data-bas="4" data-son="2 3 4">
+          <h4>A semester in Białystok, Poland</h4>
+          <p class="hk-gun"><time datetime="2026-02">February</time> to <time datetime="2026-07">July 2026</time>, Erasmus+ exchange at Politechnika Białostocka</p>
+          <blockquote>I really enjoyed learning other cultures and working with people from them.</blockquote>
+          <div class="hk-iki">
+            <div>
+              <h5>Courses, all in English</h5>
+              <ul class="hk-ders"><li>Algorithmics</li><li>Operating Systems</li><li>Data Exploration and Analytics</li><li>Probabilistic Methods and Statistics</li><li>Computer Organization and Architecture</li><li>Software Engineering</li></ul>
+            </div>
+            <div>
+              <h5>What I made there</h5>
+              <ul class="hk-yapi"><li><a href="#w-rota">Vehicle routing solver in C</a></li><li><a href="#w-yol">Shortest paths on 1,000 points</a></li><li><a href="#w-kume">Seven clustering methods compared</a></li><li><a href="#w-rapor">Statistics report, in a team of three</a></li><li><a href="#w-kiralama">UML design of a rental system</a></li></ul>
+            </div>
+          </div>
+          <p class="hk-dip">For the routing solver, heuristic algorithms were the hard part. I got past it by working on them myself.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="hk-yil">
+      <h3 data-serit="1">2025</h3>
+      <ol role="list">
+        <li class="hk-kayit hk-java" data-shape="jar" data-im="FSM" data-serit="1" data-yer="1">
+          <h4>Three Java projects at university</h4>
+          <p class="hk-gun"><time datetime="2025-01">January</time> to <time datetime="2025-08">August 2025</time></p>
+          <p>A library system on arrays I grow by hand, a hall reservation app that checks for overlapping bookings, and a budget planner that is careful with passwords.</p>
+          <div class="hk-bag"><a href="#w-kitaplik">Library</a><a href="#w-salon">Hall reservation</a><a href="#w-butce">Budget planner</a></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="hk-yil">
+      <h3 data-serit="1">2023</h3>
+      <ol role="list">
+        <li class="hk-kayit hk-okul" data-shape="memory" data-im="FSM" data-serit="1" data-son="1" data-yer="1">
+          <h4>BSc in Software Engineering, Fatih Sultan Mehmet Vakıf University</h4>
+          <p class="hk-gun"><time datetime="2023-09">September 2023</time> to <time datetime="2028-05">May 2028</time> (expected), Istanbul</p>
+          <p>Taught entirely in English. I am in my third year. My courses include data structures and algorithms, operating systems, databases, object-oriented programming, data mining and cybersecurity.</p>
+          <p>This term I have a project in two courses: an <a href="#w-magaza">online shopping system</a> for Database System Design and a <a href="#w-aday">lead scoring model</a> for Learning from Data.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="hk-beceri" data-shape="desk">
+    <h3>Skills, and where I used them</h3>
+    <dl>
+      <div><dt>TypeScript, Next.js, React</dt><dd><button data-open="hall">Eventra</button><button data-open="parcel">Fortuna Moda</button><button data-open="book">Baobab</button><button data-open="jar">Fermente Paneli</button></dd></div>
+      <div><dt>Prisma with MySQL, PostgreSQL and SQLite</dt><dd><button data-open="hall">Eventra</button><button data-open="parcel">Fortuna Moda</button><button data-open="book">Baobab</button></dd></div>
+      <div><dt>Permissions and concurrency</dt><dd><button data-open="hall">Eventra</button></dd></div>
+      <div><dt>Docker, GitHub Actions, Linux, Caddy, nginx</dt><dd><button data-open="hall">Eventra</button><button data-open="book">Baobab</button></dd></div>
+      <div><dt>Model Context Protocol</dt><dd><button data-open="desk">Black Tool</button></dd></div>
+      <div><dt>Testing with Vitest, node:test and JUnit</dt><dd><button data-open="parcel">Fortuna Moda, 453 test cases</button><a href="#w-yilan">Snake</a><a href="#w-butce">Budget Planner</a></dd></div>
+      <div><dt>SQL</dt><dd><a href="#w-magaza">Online Shopping System</a><a href="https://www.hackerrank.com/certificates/91a62c957726" target="_blank" rel="noopener">HackerRank, Advanced</a></dd></div>
+      <div><dt>Python, pandas, scikit-learn, SciPy</dt><dd><a href="#w-aday">Lead scoring</a><a href="#w-kume">Clustering</a><a href="#w-rapor">Statistics report</a></dd></div>
+      <div><dt>Algorithms in C and C++</dt><dd><a href="#w-rota">Vehicle routing</a><a href="#w-yol">Shortest paths</a><a href="#w-akis">Max flow</a></dd></div>
+      <div><dt>C, threads and Linux system calls</dt><dd><a href="#w-pi">Pi on four cores</a><a href="#w-kopya">Recursive file copy</a></dd></div>
+      <div><dt>Java, Swing, Maven</dt><dd><a href="#w-butce">Budget Planner</a><a href="#w-salon">Hall Reservation</a><a href="#w-kitaplik">Library</a></dd></div>
+      <div><dt>Requirements and UML</dt><dd><a href="#w-kiralama">Tourism equipment rental</a></dd></div>
+      <div><dt>Used in one project so far</dt><dd><a href="#w-magaza">Spring Boot</a><a href="#w-pil">Swift</a></dd></div>
+    </dl>
+  </div>
+
+  <div class="hk-dil" data-shape="book">
+    <h3>Languages</h3>
+    <dl><div><dt>English</dt><dd>B2</dd></div><div><dt>Turkish</dt><dd>Native</dd></div></dl>
+    <p>My degree and my exchange semester are both in English.</p>
+  </div>
+
+  <div class="hk-iletisim" data-shape="globe">
+    <h3>Find me here</h3>
+    <ul role="list"><li><a href="https://www.linkedin.com/in/alierdemgedik" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/aeg58" target="_blank" rel="noopener">GitHub</a></li><li><a href="./cv/Ali-Erdem-Gedik-CV.pdf" download>Download CV</a></li></ul>
+  </div>
+
+</div>
+</section>
+
+</main>
+<dialog class="proje" tabindex="-1" id="hall" aria-labelledby="d-hall"><div class="run"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-hall">Eventra</h2></div>
+<div class="say"><ol><li class="step on"><h3>One hall, one slot.</h3><p>Offers can share an evening. A confirmed booking cannot. The hall is locked and checked again inside the same transaction; the second request is turned away.</p></li><li class="step"><h3>Money has its own doors.</h3><p>Deposits, payments, corrections and refunds each need their own permission. A contract total cannot drop below what has already been paid.</p></li><li class="step"><h3>Each role sees its share.</h3><p>Visibility is set per field. A user from another branch does not see the customer’s name.</p></li></ol><div class="dots"><button data-step="0" aria-label="One hall, one slot."></button><button data-step="1" aria-label="Money has its own doors."></button><button data-step="2" aria-label="Each role sees its share."></button></div></div><p class="beat" aria-hidden="true"><span></span></p><div class="foot"><a href="https://github.com/aeg58/eventra-case-study" target="_blank" rel="noopener">Read the case study</a><button data-next="parcel">Next: Fortuna Moda</button></div></div></div></dialog><dialog class="proje" tabindex="-1" id="parcel" aria-labelledby="d-parcel"><div class="run"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-parcel">Fortuna Moda</h2></div>
+<div class="say"><ol><li class="step on"><h3>AI reads, code decides.</h3><p>Pasted chats and screenshots become orders that start as “needs review”. A reader extracts the fields; code checks them.</p></li><li class="step"><h3>Certain, or check.</h3><p>Every field is marked certain or to-check. A city and district are accepted only when they match exactly one entry in the courier’s list.</p></li><li class="step"><h3>Nothing ships until someone says yes.</h3><p>The courier order is created only after a person approves. The label is requested in the background and retried until it arrives or the job gives up.</p></li></ol><div class="dots"><button data-step="0" aria-label="AI reads, code decides."></button><button data-step="1" aria-label="Certain, or check."></button><button data-step="2" aria-label="Nothing ships until someone says yes."></button></div></div><p class="beat" aria-hidden="true"><span></span></p><div class="foot"><a href="https://github.com/aeg58/fortuna-moda-case-study" target="_blank" rel="noopener">Read the case study</a><button data-next="book">Next: Baobab</button></div></div></div></dialog><dialog class="proje" tabindex="-1" id="book" aria-labelledby="d-book"><div class="run"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-book">Baobab</h2></div>
+<div class="say"><ol><li class="step on"><h3>Old links still open.</h3><p>When a book, an author or an article gets a new address, the old one is kept and permanently redirects to the new page, even after several renames.</p></li><li class="step"><h3>Content without code.</h3><p>Editors manage books, authors, articles and events from a panel. When a title changes, the panel asks before the address changes.</p></li><li class="step"><h3>Readable by search engines.</h3><p>Pages carry structured data, and the site publishes a sitemap and an llms.txt file.</p></li></ol><div class="dots"><button data-step="0" aria-label="Old links still open."></button><button data-step="1" aria-label="Content without code."></button><button data-step="2" aria-label="Readable by search engines."></button></div></div><p class="beat" aria-hidden="true"><span></span></p><div class="foot"><a href="https://baobabyayinlari.com" target="_blank" rel="noopener">Visit the site</a><a href="https://github.com/aeg58/baobab-case-study" target="_blank" rel="noopener">Read the case study</a><button data-next="jar">Next: Fermente Paneli</button></div></div></div></dialog><dialog class="proje" tabindex="-1" id="jar" aria-labelledby="d-jar"><div class="run"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-jar">Fermente Paneli</h2></div>
+<div class="say"><ol><li class="step on"><h3>Read-only by design.</h3><p>One marketplace is read every 15 minutes with read-only requests. The other arrives as nightly Excel files.</p></li><li class="step"><h3>Every deduction has a rule.</h3><p>Each amount the marketplace deducts is compared with what its own rule expects. Differences are flagged for a person.</p></li><li class="step"><h3>Nothing moved.</h3><p>The panel never changes prices, listings or stock. Its one write is a reply to a customer question, sent after a preview and a second click.</p></li></ol><div class="dots"><button data-step="0" aria-label="Read-only by design."></button><button data-step="1" aria-label="Every deduction has a rule."></button><button data-step="2" aria-label="Nothing moved."></button></div></div><p class="beat" aria-hidden="true"><span></span></p><div class="foot"><a href="https://github.com/aeg58/fermente-panel-case-study" target="_blank" rel="noopener">Read the case study</a><button data-next="desk">Next: Black Tool</button></div></div></div></dialog><dialog class="proje" tabindex="-1" id="desk" aria-labelledby="d-desk"><div class="run"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-desk">Black Tool</h2></div>
+<div class="say"><ol><li class="step on"><h3>One brand per call.</h3><p>Every tool call is bound to exactly one brand. A call without a brand is refused.</p></li><li class="step"><h3>Separate keys to read and write.</h3><p>Reading and writing use different keys. Without a write connection, a write fails instead of falling back to read.</p></li><li class="step"><h3>Read back, field by field.</h3><p>A campaign created from a template is read back from the ad account and checked field by field.</p></li></ol><div class="dots"><button data-step="0" aria-label="One brand per call."></button><button data-step="1" aria-label="Separate keys to read and write."></button><button data-step="2" aria-label="Read back, field by field."></button></div></div><p class="beat" aria-hidden="true"><span></span></p><div class="foot"><a href="https://github.com/aeg58/black-tool-case-study" target="_blank" rel="noopener">Read the case study</a><button data-next="memory">Next: 2ndBrain</button></div></div></div></dialog><dialog class="proje" tabindex="-1" id="memory" aria-labelledby="d-memory"><div class="run"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-memory">2ndBrain</h2></div>
+<div class="say"><ol><li class="step on"><h3>Two kinds of search.</h3><p>Full-text and meaning-based search run together, and each result is graded strong, medium or weak.</p></li><li class="step"><h3>Night compile stays in bounds.</h3><p>Notes are compiled overnight. Any change outside the allowed paths is reverted.</p></li><li class="step"><h3>Tested.</h3><p>The Python code has 643 tests, counted on 16 December 2026.</p></li></ol><div class="dots"><button data-step="0" aria-label="Two kinds of search."></button><button data-step="1" aria-label="Night compile stays in bounds."></button><button data-step="2" aria-label="Tested."></button></div></div><p class="beat" aria-hidden="true"><span></span></p><div class="foot"><a href="https://github.com/aeg58/second-brain-case-study" target="_blank" rel="noopener">Read the case study</a><button data-next="hall">Next: Eventra</button></div></div></div></dialog><dialog class="proje tek" tabindex="-1" id="graph" aria-labelledby="d-graph"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-graph">Shortest paths</h2></div><div class="say"><ol><li class="step on"><h3>Shortest paths</h3><p>BFS, Dijkstra and A* on the same graph of 1,000 points, with a heap written from scratch. A* returns exactly the same cost as Dijkstra.</p></li></ol></div><div class="foot"><span>C, Białystok, April 2026</span><a href="https://github.com/aeg58/shortest-path-algorithms" target="_blank" rel="noopener">Open on GitHub</a></div></div></dialog><dialog class="proje tek" tabindex="-1" id="chart" aria-labelledby="d-chart"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-chart">Clustering, seven ways</h2></div><div class="say"><ol><li class="step on"><h3>Clustering, seven ways</h3><p>Seven clustering methods scored with the same six metrics. The best-looking score picked the least useful model.</p></li></ol></div><div class="foot"><span>Python, coursework</span><a href="https://github.com/aeg58/clustering-algorithms-comparison" target="_blank" rel="noopener">Open on GitHub</a></div></div></dialog><dialog class="proje tek" tabindex="-1" id="chip" aria-labelledby="d-chip"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-chip">Pi on four cores</h2></div><div class="say"><ol><li class="step on"><h3>Pi on four cores</h3><p>The same sum, once in a line and once on several threads, timed against each other. 3.67 times faster on four cores, then flat.</p></li></ol></div><div class="foot"><span>C, operating systems</span><a href="https://github.com/aeg58/posix-pi-benchmark" target="_blank" rel="noopener">Open on GitHub</a></div></div></dialog><dialog class="proje tek" tabindex="-1" id="battery" aria-labelledby="d-battery"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-battery">Battery temperature</h2></div><div class="say"><ol><li class="step on"><h3>Battery temperature</h3><p>A small menu bar app that shows how warm a MacBook battery is. About 14 MB of memory and no CPU at idle.</p></li></ol></div><div class="foot"><span>Swift, personal project</span><a href="https://github.com/aeg58/batarya-sicakligi" target="_blank" rel="noopener">Open on GitHub</a></div></div></dialog><dialog class="proje tek" tabindex="-1" id="globe" aria-labelledby="d-globe"><div class="pin"><div class="top"><button class="btn small" data-close>All projects</button><h2 id="d-globe">A semester in Poland</h2></div><div class="say"><ol><li class="step on"><h3>A semester in Poland</h3><p>Computer science exchange at Politechnika Białostocka, taught in English.</p></li></ol></div><div class="foot"><span>February to July 2026</span></div></div></dialog>
+
+<script>
+document.addEventListener('click',e=>{if(!document.documentElement.classList.contains('duz'))return;const o=e.target.closest('[data-open]'),c=e.target.closest('[data-close]'),n=e.target.closest('[data-next]');if(o)document.getElementById(o.dataset.open).showModal();if(c||n)e.target.closest('dialog').close();if(n)document.getElementById(n.dataset.next).showModal()});
+</script>
+<script type="module" src="./motor.js" onerror="GERI()"></script></body></html>
