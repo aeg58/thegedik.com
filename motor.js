@@ -213,8 +213,16 @@ addEventListener('popstate', () => { const s = sheets.find(s => '#' + s.id === l
 
 W = innerWidth; H = canvas.clientHeight; makeWords(W, H); if (opt.ad !== 'sade' && nameTex && !calm.matches) { a = b = node('ad'); }
 swarm.set(texOf(a), texOf(b), 0, 0); W = 0; root.classList.add('live'); born = performance.now(); last = born; requestAnimationFrame(draw);
-if (a.key === 'ad') setTimeout(() => go(node('halka')), opt.ad === 'parca' ? 2100 : 2100);
+if (a.key === 'ad') setTimeout(() => { if (!openId) go(node('halka')); }, 2100);
 const first = sheets.find(s => '#' + s.id === location.hash);
-(async () => { await new Promise(r => setTimeout(r, 1500)); for (const id of later) { add(id, await fetched(id)); await new Promise(r => setTimeout(r, 60)); } })().then(() => { if (first && later.includes(first.id)) enter(first.id, false); });
+// Sayfa az parçalı veriyle açılır; tam veri arkadan gelir, bakılan nesne öne alınır
+const bekle = ms => new Promise(r => setTimeout(r, ms)), kuyruk = [...need], hemen = first && later.includes(first.id);
+async function netles(id) { const o = items.get(id), eski = o.solo; o.data = await load(fetch(window.TAM + id + '.gz', { priority: 'low' })); o.solo = swarm.solo(o.data, o.off); await bekle(400); eski.t.forEach(t => t.dispose()); }
+(async () => {
+  await bekle(hemen ? 50 : 1200); if (!hemen) await netles(kuyruk.shift()).catch(() => {});
+  for (const id of later) { add(id, await fetched(id)); await bekle(60); }
+  if (hemen) enter(first.id, false); kuyruk.push(...later);
+  while (kuyruk.length) { const i = Math.max(0, kuyruk.findIndex(id => id === openId || id === a.key || id === b.key)); await netles(kuyruk.splice(i, 1)[0]).catch(() => {}); }
+})();
 if (first && !later.includes(first.id)) setTimeout(() => enter(first.id, false), 300);
 

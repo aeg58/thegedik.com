@@ -80,7 +80,7 @@ export class Swarm {
   solo(d, off = 0) {
     const { count: n, rows } = this, p = new Float32Array(W * rows * 4), a = new Uint8Array(W * rows * 4), c = new Uint8Array(W * rows * 4), st = d.n / n;
     for (let i = 0; i < n; i++) { const j = Math.min(d.n - 1, Math.floor(i * st)) * 4, k = i * 4; p[k] = d.pos[j]; p[k + 1] = d.pos[j + 1]; p[k + 2] = d.pos[j + 2]; p[k + 3] = d.pos[j + 3] + off; for (let q = 0; q < 4; q++) { a[k + q] = d.nrm[j + q]; c[k + q] = d.rgb[j + q]; } }
-    return { t: [TEX(p, W, rows, THREE.FloatType), TEX(a, W, rows), TEX(c, W, rows)], r: d.gap * Math.sqrt(st) };
+    return { t: [TEX(p, W, rows, THREE.FloatType), TEX(a, W, rows), TEX(c, W, rows)], r: d.gap * Math.sqrt(Math.max(1, st)) };
   }
   // Halka: aynı parçalar m nesneye bölünür
   ring(list, n = this.count) { // [{d, off}]
