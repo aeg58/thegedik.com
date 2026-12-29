@@ -1,6 +1,6 @@
 // Surface models for Swarm. All dimensions are in the model's local frame.
 import * as T from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoundedBoxGeometry } from './yuvarlak.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const ids = ['hall','parcel','book','jar','desk','memory'];

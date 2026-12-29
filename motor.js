@@ -1,6 +1,7 @@
 // Sayfa motoru. Düğümler: 'ad' (parçalardan ad) · 'halka' · nesne kimlikleri. İki düğüm arasında k kadar yol alınır.
 import * as THREE from 'three';
 import { Swarm, load, rig, SHAPES } from './suru.js';
+import { build } from './kaynak.js';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
@@ -10,7 +11,6 @@ const phone = matchMedia('(max-width: 800px)'), calm = matchMedia('(prefers-redu
 const root = document.documentElement, opt = window.SECIM, canvas = $('#gl'), tour = $('.tour'), hero = $('.hero'), tag = $('.tag'), stagebox = $('.stage');
 const caps = $$('.cap'), sheets = $$('dialog.proje'), featured = caps.map(c => c.dataset.id);
 
-const { build } = await import('./kaynak.js');
 const quality = phone.matches ? .5 : 1, COUNT = window.HAFIF ? 30000 : 90000;
 let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { root.classList.add('duz'); throw new Error('3B açılamadı, düz sayfa gösteriliyor'); }
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.08; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
@@ -33,18 +33,26 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), new THREE.ShadowMa
 const cores = new Map();
 const need = [...new Set([...window.HALKA, ...featured])], later = [...new Set($$('[data-shape]').map(e => e.dataset.shape))].filter(id => !need.includes(id));
 const swarm = new Swarm({ count: COUNT, scene, shape: opt.sekil, quality }), items = new Map(); let off = 1; // 0: ad
-const fetched = id => load(window.VERI[id] ?? fetch(window.YOL + id + '.gz', { priority: 'low' }));
+const adres = id => (need.includes(id) ? window.YOL : './veri/ilk/') + id + '.gz';
+const fetched = id => load(window.VERI[id] ?? fetch(adres(id), { priority: 'low' })).catch(() => load(fetch(adres(id), { cache: 'reload' }))); // yarıda kalan indirme bir kez daha denenir
 function add(id, data) {
   const o = { id, data }, model = build(id, { quality: 1 }), holder = new THREE.Group(); holder.add(model.group); scene.add(holder);
   const { bones, solid } = rig(model.group); Object.assign(o, { model, holder, bones, solid, off, lift: 0, inv: new THREE.Matrix4(), field: new THREE.Color(LOOK[id] ?? LOOK.arsiv), deep: (window.KOYU || []).includes(id) }); off += bones.length;
   o.show = { value: 0, id }; o.body = [...new Set(bones.map(([m]) => m))]; o.body.forEach(m => core(m, o.show));
   solid.forEach(m => { if (m.material.transmission > 0) glass(m); m.userData.raw = m.material.opacity; m.userData.clear = m.material.transparent; m.material.transparent = true; });
-  o.solo = swarm.solo(o.data, o.off);
+  Object.defineProperty(o, 'solo', { get: () => o.tek ??= swarm.solo(o.data, o.off) }); // ilk bakışta hazırlanır
   items.set(id, o); return o;
 }
-(await Promise.all(need.map(async id => [id, await fetched(id)]))).forEach(([id, data]) => add(id, data));
-const ringIds = window.HALKA, ring = ringIds.map((id, i) => { const g = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.2, 2.1, 10), new THREE.MeshBasicMaterial()); g.material.visible = false; g.userData.i = i; scene.add(g); return { o: items.get(id), grip: g, m: new THREE.Matrix4(), i }; });
-let ringTex = swarm.ring(ring.map(({ o }) => ({ d: o.data, off: o.off })));
+// Ad kimseyi beklemez. Altı nesne arkadan gelir, her biri ayrı karede kurulur; hepsi hazır olunca halka açılır.
+const bekle = ms => new Promise(r => setTimeout(r, ms)), kare = () => new Promise(r => document.hidden ? setTimeout(r) : requestAnimationFrame(() => setTimeout(r)));
+const ringIds = window.HALKA, ring = []; let ringTex = null, hazir = false;
+async function halkayiKur() {
+  const gelen = need.map(fetched); gelen.forEach(p => p.catch(() => {}));
+  for (let i = 0; i < need.length; i++) { const data = await gelen[i]; await kare(); add(need[i], data); }
+  await kare(); ring.push(...ringIds.map((id, i) => { const g = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.2, 2.1, 10), new THREE.MeshBasicMaterial()); g.material.visible = false; g.userData.i = i; scene.add(g); return { o: items.get(id), grip: g, m: new THREE.Matrix4(), i }; }));
+  ringTex = swarm.ring(ring.map(({ o }) => ({ d: o.data, off: o.off })));
+  await Promise.race([renderer.compileAsync(scene, cam), bekle(1200)]).catch(() => {}); hazir = true; performance.mark('halka-hazir');
+}
 
 // Çekirdek: boncukların hemen altında duran mat yüzey. Aradaki koyu boşlukları kapatır, uçuşta tozlaşarak kaybolur.
 
@@ -66,9 +74,9 @@ function glass(m) {
 // ---- Dev yazılar sahnede durur ----
 const words = new Map(), AILE = getComputedStyle(root).fontFamily, KALIN = 800; let nameTex = null;
 await document.fonts.load(`${KALIN} 80px ${AILE}`).catch(() => {});
-function makeWords(w, h) {
+function makeWords(w, h, hangi = () => true) {
   const px = Math.min(2, devicePixelRatio || 1), small = phone.matches;
-  $$('[data-word]').forEach(el => {
+  $$('[data-word]').filter(hangi).forEach(el => {
     const key = el.dataset.key, first = key === 'halka', c = document.createElement('canvas'); c.width = Math.min(4096, w * px); c.height = c.width * h / w;
     const g = c.getContext('2d', { willReadFrequently: first }), k = c.width / w, lines = el.dataset.word.split('|'), face = s => { g.font = `${KALIN} ${s}px ${AILE}`; g.letterSpacing = `${-.055 * s}px`; }, edge = cl(w * .034, 20, 64) * k;
     let s = 100; face(s); const wide = Math.max(...lines.map(l => g.measureText(l).width)), room = first ? c.width * (small ? .92 : .56) : c.width - edge * 2;
@@ -94,7 +102,7 @@ function nameCloud(g, w, h) {
 
 // ---- Görünümler ----
 let W = 0, H = 0;
-const n = ring.length, RAD = Math.max(3.4, n * .56);
+const n = ringIds.length, RAD = Math.max(3.4, n * .56);
 function eyeRing() { const a = W / H || innerWidth / innerHeight, small = phone.matches, two = n > 8, gen = RAD * 2 + (two ? 4.6 : 3); return { t: [0, .7, -RAD], dist: small ? gen / (a * TAN * 1.0) : Math.max(gen / (.62 * a * TAN), 20), az: 0, el: two ? .88 : n > 6 ? .74 : small ? .62 : .55, cx: small ? .5 : .685, cy: small ? .56 : .59 }; }
 const eyeTour = () => { const a = W / H, small = phone.matches; return { t: [0, 1, 0], dist: Math.max(2.2 / ((small ? .4 : .6) * TAN), 2.7 / ((small ? .98 : .54) * a * TAN)), az: -.18, el: .2, cx: .5, cy: small ? .5 : .595 }; };
 const eyeSide = () => { const a = W / H, small = phone.matches; return { t: [0, 1.02, 0], dist: small ? 2.6 / (.6 * a * TAN) : Math.max(2.3 / (.5 * TAN), 2.7 / (.36 * a * TAN)), az: -.25, el: .2, cx: small ? .5 : .77, cy: small ? .2 : .52 }; };
@@ -116,8 +124,9 @@ function wanted() { // sayfanın bulunduğu yerin istediği iki düğüm
 }
 const go = (to, fast) => { const from = jump ? (jump.t > .5 ? jump.b : jump.a) : now(); if (same(from, to) && !jump) { a = b = to; k = 0; return; } if (jump && same(jump.b, to)) return; if (jump) { jump.next = to; jump.v = 2.4; return; } jump = { a: from, b: to, t: same(from, to) ? 1 : 0, v: fast ? 1.5 : 1 }; };
 
+let sirada = null; // veri gelmeden tıklanan proje; hazır olunca açılır
 function enter(id, push = true) {
-  if (openId) return; const el = sheets.find(s => s.id === id); if (!el) return; origin = scrollY; openId = id; stepOn = -1; steps.fill(0); stepTo = [0, 0, 0]; camStep = camTo = 0; over = -1;
+  if (openId) return; if (!hazir || !items.has(id)) { sirada = [id, push]; return; } sirada = null; const el = sheets.find(s => s.id === id); if (!el) return; origin = scrollY; openId = id; stepOn = -1; steps.fill(0); stepTo = [0, 0, 0]; camStep = camTo = 0; over = -1;
   el.showModal(); el.focus({ preventScroll: true }); el.scrollTop = 0; readSheet(); root.classList.add('inside'); go(node(id)); if (push) history.pushState({ id }, '', '#' + id);
 }
 function leave(pop = true) { if (!openId) return; const el = sheets.find(s => s.id === openId); openId = null; root.classList.remove('inside'); el.close(); scrollTo({ top: origin, behavior: 'instant' }); const [x, y, e] = wanted(); go(e < .5 ? x : y); if (!pop) return; if (history.state) history.back(); else history.replaceState(null, '', location.pathname + location.search); }
@@ -160,7 +169,7 @@ function feed(time) {
 const inv = new THREE.Matrix4(), o4 = o => inv.copy(o.holder.matrix).invert();
 function name(w) { const m = words.get('halka'); m.updateMatrixWorld(true); const e = m.matrixWorld.elements, out = w === 'a' ? swarm.ma : swarm.mb; out.set([e[0], e[4], e[8], e[12], e[1], e[5], e[9], e[13], e[2], e[6], e[10], e[14]], 0); }
 const texOf = x => x.key === 'halka' ? ringTex : x.key === 'ad' ? nameTex : items.get(x.key).solo;
-let birth = 0;
+let birth = 0; const AD_SURE = 900; // adın tek başına durduğu en kısa süre (ms)
 
 const tone = new THREE.Color(LOOK.halka), toneTo = new THREE.Color(LOOK.halka); let toneAt = 0; // 'canli': üstüne gelinen projenin rengi zemine karışır
 function paint() {
@@ -173,17 +182,18 @@ function paint() {
 
 let res = Math.min(devicePixelRatio || 1, 1.6), slow = 0;
 function pace(ms) { slow = ms > 21 && ms < 200 ? slow + 1 : Math.max(0, slow - 1); if (slow > 26 && res > .9) { res = Math.max(.9, res * .84); slow = 0; renderer.setPixelRatio(res); renderer.setSize(W, H, false); } }
-let still = false;
+let still = false, varis = Infinity, bitti = false; // varis: parçaların halkaya indiği an
+const olcule = () => { W = innerWidth; H = canvas.clientHeight; renderer.setPixelRatio(res); renderer.setSize(W, H, false); }, adYazisi = el => el.dataset.key === 'halka';
 function draw(t) {
-  requestAnimationFrame(draw); if (document.hidden) { last = t; return; } const dt = Math.min(.05, (t - last) / 1000 || .016); pace(t - last); last = t; const time = still ? draw.hold : (draw.hold = t / 1000);
-  if (innerWidth !== W || canvas.clientHeight !== H) { W = innerWidth; H = canvas.clientHeight; renderer.setPixelRatio(res); renderer.setSize(W, H, false); makeWords(W, H); }
+  if (bitti) return; requestAnimationFrame(draw); if (document.hidden) { last = t; return; } const dt = Math.min(.05, (t - last) / 1000 || .016); pace(t - last); last = t; const time = still ? draw.hold : (draw.hold = t / 1000);
+  if (innerWidth !== W || canvas.clientHeight !== H) { olcule(); makeWords(W, H, hazir ? undefined : adYazisi); }
   const ease = r => 1 - Math.exp(-dt * r), age = (t - born) / 1000; aim.ax += (aim.x - aim.ax) * ease(5); aim.ay += (aim.y - aim.ay) * ease(5);
   birth = cl((age - .1) / 1.5);
   if (jump) { jump.t = calm.matches ? 1 : cl(jump.t + dt / 1.8 * jump.v); a = jump.a; b = jump.b; k = jump.t; if (jump.t >= 1) { const nx = jump.next; a = b = jump.b; k = 0; jump = null; if (nx && !same(nx, a)) go(nx); } }
   else if (!openId && a.key !== 'ad') { const [x, y, e] = wanted(), near = e < .02 ? x : e > .98 ? y : null, on = s => same(s, a) || same(s, b); if (near) { if (same(now(), near) && (k < .03 || k > .97)) { a = b = near; k = 0; } else if (on(x) && on(y) && !same(x, y)) follow(x, y, e, ease); else go(near, true); } else if (on(x) || on(y)) follow(x, y, e, ease); else go(e < .5 ? x : y, true); }
   const deep = openId ? 1 : 0; if (openId) lastOpen = openId; d = cl(d + (deep ? dt / 1.3 : -dt / .9)); if (!d) lastOpen = null;
   for (let j = 0; j < 3; j++) { const e = stepTo[j] - steps[j]; steps[j] += Math.max(-dt * 1.1, Math.min(dt * .42, e * ease(8))); } camStep += (camTo - camStep) * ease(5);
-  const slide = !openId ? 0 : 0, onRing = now().key === 'halka' && !openId, turn = (age - 4) / 1.4, idle = onRing && over < 0 && turn > 0 && turn < n * 3 && !calm.matches && !still && scrollY < H * .1 ? Math.floor(turn) % n : -1;
+  const slide = !openId ? 0 : 0, onRing = now().key === 'halka' && !openId, turn = (t - varis) / 1400, idle = onRing && over < 0 && turn > 0 && turn < n * 3 && !calm.matches && !still && scrollY < H * .1 ? Math.floor(turn) % n : -1;
   if (opt.zemin === 'canli') { if (over >= 0) { toneTo.set(LOOK.ton[ring[over].o.id] ?? LOOK.halka); toneAt = t; } else if (t - toneAt > 250) toneTo.set(LOOK.halka); tone.lerp(toneTo, ease(5)); }
   ring.forEach((r, i) => { const w = idle === i ? Math.sin(Math.PI * cl((turn - Math.floor(turn)) / .94)) : 0; r.o.lift += (Math.max(over === i ? 1 : 0, w) - r.o.lift) * ease(8); });
   if (phone.matches && now().view === 'yan' && !jump && !openId) return;
@@ -211,19 +221,23 @@ document.addEventListener('click', e => {
 sheets.forEach(el => { el.addEventListener('scroll', readSheet, { passive: true }); el.addEventListener('cancel', e => { e.preventDefault(); leave(); }); });
 addEventListener('popstate', () => { const s = sheets.find(s => '#' + s.id === location.hash); if (!s) leave(false); else if (!openId) enter(s.id, false); });
 
-W = innerWidth; H = canvas.clientHeight; makeWords(W, H); if (opt.ad !== 'sade' && nameTex && !calm.matches) { a = b = node('ad'); }
-swarm.set(texOf(a), texOf(b), 0, 0); W = 0; root.classList.add('live'); born = performance.now(); last = born; requestAnimationFrame(draw);
-if (a.key === 'ad') setTimeout(() => { if (!openId) go(node('halka')); }, 2100);
+const kur = halkayiKur(); kur.catch(() => { bitti = true; root.classList.remove('live'); root.classList.add('duz'); }); // veri hiç gelmezse düz sayfa
+olcule(); makeWords(W, H, adYazisi); if (opt.ad !== 'sade' && nameTex && !calm.matches) { a = b = node('ad'); } else await kur;
+swarm.set(texOf(a), texOf(b), 0, 0); root.classList.add('live'); born = performance.now(); last = born; requestAnimationFrame(draw);
 const first = sheets.find(s => '#' + s.id === location.hash);
 // Sayfa az parçalı veriyle açılır; tam veri arkadan gelir, bakılan nesne öne alınır
-const bekle = ms => new Promise(r => setTimeout(r, ms)), kuyruk = [...need], hemen = first && later.includes(first.id);
-async function netles(id) { const o = items.get(id), eski = o.solo; o.data = await load(fetch(window.TAM + id + '.gz', { priority: 'low' })); o.solo = swarm.solo(o.data, o.off); await bekle(400); eski.t.forEach(t => t.dispose()); }
+const kuyruk = [...need], hemen = first && later.includes(first.id);
+async function netles(id) { const o = items.get(id), data = await load(fetch(window.TAM + id + '.gz', { priority: 'low' })), eski = o.tek; o.data = data; o.tek = swarm.solo(data, o.off); await bekle(400); eski?.t.forEach(t => t.dispose()); }
+const bekleyen = () => { if (sirada && items.has(sirada[0])) enter(...sirada); };
 (async () => {
-  await bekle(hemen ? 50 : 1200); if (!hemen) await netles(kuyruk.shift()).catch(() => {});
-  if (hemen) { later.splice(later.indexOf(first.id), 1); later.unshift(first.id); }
-  for (const id of later) { add(id, await fetched(id)); if (hemen && id === first.id && !openId) enter(id, false); await bekle(60); }
+  if (!await kur.then(() => true, () => false)) return; bekleyen();
+  if (a.key === 'ad' && !hemen) { await bekle(AD_SURE - (performance.now() - born)); if (!openId && !jump) go(node('halka')); }
+  varis = performance.now() + (calm.matches ? 0 : 1900);
+  for (const el of $$('[data-word]')) if (!words.has(el.dataset.key)) { await kare(); makeWords(W, H, e => e === el); }
+  if (!hemen) { await bekle(varis - performance.now()); await netles(kuyruk.shift()).catch(() => {}); }
+  for (const kalan = [...later]; kalan.length;) { const i = Math.max(0, kalan.indexOf(sirada?.[0])), id = kalan.splice(i, 1)[0]; add(id, await fetched(id)); bekleyen(); await bekle(60); }
   kuyruk.push(...later);
   while (kuyruk.length) { const i = Math.max(0, kuyruk.findIndex(id => id === openId || id === a.key || id === b.key)); await netles(kuyruk.splice(i, 1)[0]).catch(() => {}); }
 })();
-if (first && !later.includes(first.id)) setTimeout(() => enter(first.id, false), 300);
+if (first) enter(first.id, false); else window.ERKEN?.click();
 
